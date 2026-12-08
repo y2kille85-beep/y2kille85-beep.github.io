@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>프로필 링크 복사</title>
+<style>
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f6faf9;color:#1f2b2a;padding:24px 16px}
+.box{max-width:480px;margin:0 auto 18px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{margin:0 0 10px;font-size:17px}
+.url{font-size:15px;word-break:break-all;background:#f1f4f3;border-radius:10px;padding:12px;margin-bottom:12px}
+button{width:100%;border:0;border-radius:12px;padding:16px;font-size:18px;font-weight:700;color:#fff;background:#2a9d8f}
+button.golf{background:#1f4d2c}
+button.ok{background:#e8462c}
+</style></head><body>
+<div class="box"><h2>살림팁 @salim.tip.kr</h2>
+<div class="url">https://y2kille85-beep.github.io/living/</div>
+<button data-u="https://y2kille85-beep.github.io/living/">링크 복사</button></div>
+<div class="box"><h2>골프 @jinoo.golf</h2>
+<div class="url">https://y2kille85-beep.github.io/golf/</div>
+<button class="golf" data-u="https://y2kille85-beep.github.io/golf/">링크 복사</button></div>
+<script>
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+  const u=b.dataset.u,t=b.textContent;
+  try{await navigator.clipboard.writeText(u)}catch(e){
+    const a=document.createElement('textarea');a.value=u;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  b.textContent='복사됐어요!';b.classList.add('ok');setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},2000)});
+</script>
+</body></html>
